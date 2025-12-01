@@ -1,0 +1,129 @@
+﻿<Window x:Class="Antonova_Proect2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Antonova_Proect2"
+        mc:Ignorable="d"
+        Title="Water Tracker" 
+        Height="650" 
+        Width="400"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="#E3F2FD">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#2196F3" Padding="15">
+            <StackPanel>
+                <TextBlock Text="ВОДНЫЙ ТРЕКЕР" 
+                           FontSize="22" 
+                           Foreground="White"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+                <TextBlock x:Name="ProgressText" 
+                           Text="Выпито: 0 / 2000 мл"
+                           FontSize="16"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0 10 0 0"/>
+                <ProgressBar x:Name="WaterProgress" 
+                             Height="20" 
+                             Margin="0 10 0 0"
+                             Minimum="0" 
+                             Maximum="2000"
+                             Value="0"/>
+            </StackPanel>
+        </Border>
+        <StackPanel Grid.Row="1" Margin="20">
+            <Border Background="White" 
+                    CornerRadius="10" 
+                    Padding="15"
+                    Margin="0 0 0 20">
+                <StackPanel>
+                    <TextBlock Text="СТАТИСТИКА" 
+                               FontSize="16" 
+                               FontWeight="Bold"
+                               Margin="0 0 0 10"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Выпито сегодня:" 
+                                       FontSize="14"/>
+                            <TextBlock x:Name="TotalAmountText" 
+                                       Text="0 мл" 
+                                       FontSize="20"
+                                       FontWeight="Bold"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Стаканов:" 
+                                       FontSize="14"/>
+                            <TextBlock x:Name="GlassesText" 
+                                       Text="0" 
+                                       FontSize="20"
+                                       FontWeight="Bold"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="ДОБАВИТЬ ВОДЫ:" 
+                       FontSize="16" 
+                       FontWeight="Bold"
+                       Margin="0 0 0 10"/>
+            <WrapPanel Margin="0 0 0 15">
+                <Button x:Name="Add100Btn" 
+                        Content="100 мл" 
+                        Width="80" Height="40"
+                        Margin="5" FontSize="14"
+                        Click="AddWater_Click"/>
+                <Button x:Name="Add250Btn" 
+                        Content="250 мл" 
+                        Width="80" Height="40"
+                        Margin="5" FontSize="14"
+                        Click="AddWater_Click"/>
+                <Button x:Name="Add500Btn" 
+                        Content="500 мл" 
+                        Width="80" Height="40"
+                        Margin="5" FontSize="14"
+                        Click="AddWater_Click"/>
+            </WrapPanel>
+            <TextBlock Text="ИСТОРИЯ:" 
+                       FontSize="16" 
+                       FontWeight="Bold"
+                       Margin="0 10 0 10"/>
+            <ListBox x:Name="HistoryListBox" 
+                     Height="120" 
+                     Background="White"
+                     BorderThickness="1">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" 
+                                   Margin="5" 
+                                   FontSize="14"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+        <Border Grid.Row="2" Padding="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="ResetButton" 
+                        Content="Сбросить день" 
+                        Click="ResetButton_Click"
+                        Foreground="Black"
+                        Padding="15,8"
+                        FontSize="14"/>
+                <Button x:Name="GoalButton" 
+                        Content="Цель: 2000 мл" 
+                        Margin="10 0 0 0"
+                        Foreground="Black"
+                        Padding="15,8"
+                        FontSize="14"
+                        Click="GoalButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
